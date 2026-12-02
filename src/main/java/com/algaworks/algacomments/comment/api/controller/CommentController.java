@@ -3,6 +3,7 @@ package com.algaworks.algacomments.comment.api.controller;
 import com.algaworks.algacomments.comment.api.model.CommentInput;
 import com.algaworks.algacomments.comment.api.model.CommentOutput;
 import com.algaworks.algacomments.comment.domain.service.CommentService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,7 +22,7 @@ public class CommentController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CommentOutput create(@RequestBody CommentInput input){
+    public CommentOutput create(@RequestBody @Valid CommentInput input){
       return service.createComment(input);
     }
 

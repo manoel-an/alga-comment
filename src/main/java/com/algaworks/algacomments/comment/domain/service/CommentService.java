@@ -38,7 +38,7 @@ public class CommentService {
         ModerationOutput moderationOutput = this.moderateClient.moderate(moderationInput);
 
         if (Boolean.FALSE.equals(moderationOutput.getApproved())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, moderationOutput.getReason());
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, moderationOutput.getReason());
         }
 
         Comment commentSaved = this.repository.saveAndFlush(comment);
